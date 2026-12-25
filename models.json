@@ -1,5 +1,16 @@
 [
   {
+    "id": "m_1798194285",
+    "name": "Larp_bronze_max",
+    "short": "bronze_max",
+    "params": "120M",
+    "size": "По ссылке",
+    "desc": "",
+    "file": "https://huggingface.co/buckets/Itsw1n/larp-bronze-max-bucket/resolve/Larp_bronze_max.pt?download=true",
+    "runnable": true,
+    "config": "https://huggingface.co/buckets/Itsw1n/larp-bronze-max-bucket/resolve/config.json?download=true"
+  },
+  {
     "id": "larp_v5_15m",
     "name": "Larp v5 15M",
     "short": "v5 15M",
