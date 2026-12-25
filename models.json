@@ -7,7 +7,7 @@
   "desc": "Transformer 15 слоёв (119M). Только скачивание для запуска в Termux/Python",
   "file": "https://huggingface.co/Itsw1n/larp-bronze-max-bucket/resolve/main/Larp_bronze_max.bin?download=true",
   "runnable": false,
-  "config": "larp_bronze.max.json"
+  "config": "larp_bronze_max.json"
 }
   {
     "id": "larp_v5_15m",
