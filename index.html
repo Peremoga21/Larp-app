@@ -12,11 +12,13 @@
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body { height: 100%; background: #000; color: #f5f5f7; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; }
     body { height: 100dvh; display: flex; flex-direction: column; padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
-    header { height: 54px; padding: 0 18px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #1a1a1c; flex-shrink: 0; }
+    header { height: 54px; padding: 0 18px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #1a1a1c; flex-shrink: 0; gap: 10px; }
     .model-btn { display: flex; align-items: center; gap: 7px; background: transparent; border: none; color: #fff; font-size: 17px; cursor: pointer; padding: 6px 0; }
     .model-btn b { font-weight: 700; letter-spacing: -0.02em; }
     .model-btn span { color: #8e8e93; font-weight: 500; font-size: 15px; }
+    .hdr-right { display: flex; align-items: center; gap: 10px; }
     .speed { font-size: 13px; color: #8e8e93; font-variant-numeric: tabular-nums; }
+    .clear-btn { width: 28px; height: 28px; border-radius: 50%; border: 1px solid #262629; background: #141416; color: #a1a1aa; font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
     main { flex: 1; min-height: 0; margin: 10px 10px 0; background: #0c0c0d; border: 1px solid #1b1b1d; border-radius: 22px; display: flex; flex-direction: column; overflow: hidden; position: relative; }
     #empty { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center; pointer-events: none; }
     #empty h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.03em; color: #fff; }
@@ -25,6 +27,7 @@
     .msg { max-width: 86%; font-size: 15px; line-height: 1.48; white-space: pre-wrap; word-break: break-word; }
     .user { align-self: flex-end; background: #1c1c1e; color: #fff; padding: 10px 15px; border-radius: 18px; border: 1px solid #2a2a2d; }
     .bot { align-self: flex-start; color: #f2f2f7; padding: 4px 2px; }
+    .sys-msg { align-self: center; font-size: 12px; color: #8e8e93; background: #141416; border: 1px solid #242427; padding: 4px 10px; border-radius: 99px; }
     footer { padding: 12px 12px 14px; flex-shrink: 0; }
     .input-pill { display: flex; align-items: center; gap: 8px; background: #141416; border: 1px solid #242427; border-radius: 28px; padding: 6px 6px 6px 20px; }
     #inp { flex: 1; background: transparent; border: none; outline: none; color: #fff; font-size: 16px; padding: 8px 0; }
@@ -48,7 +51,7 @@
     .btn { flex: 1; padding: 10px 12px; border-radius: 12px; font-size: 14px; font-weight: 600; cursor: pointer; text-align: center; text-decoration: none; border: 1px solid #303036; background: #222226; color: #fff; }
     .btn.primary { background: #fff; color: #000; border-color: #fff; }
     .btn.sm { flex: 0 0 44px; padding: 10px 0; }
-    #sheetNote { font-size: 13px; color: #a1a1aa; text-align: center; display: none; }
+    #sheetNote { font-size: 13px; color: #f87171; text-align: center; display: none; }
   </style>
 </head>
 <body>
@@ -57,13 +60,16 @@
       <b>Larp</b><span id="hdrShort">модели</span>
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
     </button>
-    <div class="speed" id="speedEl">0.0 т/с</div>
+    <div class="hdr-right">
+      <div class="speed" id="speedEl">0.0 т/с</div>
+      <button class="clear-btn" id="clearChatBtn" type="button" title="Очистить чат">🗑</button>
+    </div>
   </header>
 
   <main>
     <div id="empty">
       <h1 id="emptyTitle">Larp</h1>
-      <p id="emptySub">Нажми ⌄ сверху, чтобы скачать модель</p>
+      <p id="emptySub">Нажми ⌄ сверху, чтобы выбрать модель</p>
     </div>
     <div id="chat"></div>
   </main>
@@ -110,8 +116,9 @@
     let catalog = [], installed = new Set(), currentId = null, M = null, busy = false;
     const dlProgress = {};
 
-    function showNote(msg) {
+    function showNote(msg, isOk = false) {
       sheetNote.textContent = msg;
+      sheetNote.style.color = isOk ? "#a1a1aa" : "#f87171";
       sheetNote.style.display = msg ? "block" : "none";
     }
 
@@ -130,7 +137,12 @@
 
     document.getElementById("openSheet").onclick = async () => { showNote(""); installed = await dbKeys(); renderCatalog(); overlay.classList.add("open"); };
     document.getElementById("closeSheet").onclick = () => overlay.classList.remove("open");
-    document.getElementById("refreshBtn").onclick = async () => { showNote("Обновление..."); await refreshCatalog(); installed = await dbKeys(); renderCatalog(); showNote(""); };
+    document.getElementById("refreshBtn").onclick = async () => { showNote("Обновление...", true); await refreshCatalog(); installed = await dbKeys(); renderCatalog(); showNote(""); };
+    document.getElementById("clearChatBtn").onclick = () => {
+      if (busy) return;
+      chat.innerHTML = "";
+      emptyEl.style.display = "flex";
+    };
     overlay.onclick = (e) => { if (e.target === overlay) overlay.classList.remove("open"); };
 
     function addMsg(cls, text) {
@@ -165,13 +177,22 @@
           if (isSaved) {
             const useBtn = document.createElement("button");
             useBtn.type = "button"; useBtn.className = "btn primary";
-            useBtn.textContent = item.id === currentId ? "Активна" : "Чат";
-            useBtn.onclick = () => { overlay.classList.remove("open"); activateModel(item); };
+            useBtn.textContent = item.id === currentId ? "Выбрана" : "Выбрать";
+            useBtn.onclick = async () => {
+              if (item.id === currentId) { overlay.classList.remove("open"); return; }
+              const ok = await activateModel(item);
+              if (ok) overlay.classList.remove("open");
+            };
             const delBtn = document.createElement("button");
             delBtn.type = "button"; delBtn.className = "btn sm"; delBtn.textContent = "🗑";
             delBtn.onclick = async () => {
               await dbDel(item.id); installed.delete(item.id);
-              if (currentId === item.id) { currentId = null; M = null; inp.disabled = true; sendBtn.disabled = true; hdrShort.textContent = "модели"; emptyTitle.textContent = "Larp"; emptySub.textContent = "Нажми ⌄ сверху, чтобы выбрать модель"; emptyEl.style.display = "flex"; chat.innerHTML = ""; }
+              if (currentId === item.id) {
+                currentId = null; M = null; inp.disabled = true; sendBtn.disabled = true;
+                hdrShort.textContent = "модели"; emptyTitle.textContent = "Larp";
+                emptySub.textContent = "Нажми ⌄ сверху, чтобы выбрать модель";
+                if (!chat.children.length) emptyEl.style.display = "flex";
+              }
               renderCatalog();
             };
             acts.append(useBtn, delBtn);
@@ -222,7 +243,10 @@
         }
         await dbPut(item.id, { cfg, buf });
         delete dlProgress[item.id]; installed.add(item.id); renderCatalog();
-        if (!M) { overlay.classList.remove("open"); activateModel(item); }
+        if (!M) {
+          const ok = await activateModel(item);
+          if (ok) overlay.classList.remove("open");
+        }
       } catch (e) {
         delete dlProgress[item.id]; renderCatalog();
         showNote("Ошибка скачивания: " + e.message);
@@ -230,27 +254,42 @@
     }
 
     async function activateModel(item) {
-      const saved = await dbGet(item.id);
-      if (!saved) return;
-      const { cfg, buf } = saved;
-      const { arch, vocab, merges, V, E, C, H1, H2, use_chat } = cfg;
-      const D_in = C * E;
-      let off = 0;
-      const f32 = (n) => { const v = new Float32Array(buf, off, n); off += n * 4; return v; };
-      const i8  = (n) => { const v = new Int8Array(buf, off, n); off += n; return v; };
-      const Emb_s = f32(V), W1_s = f32(D_in), b1 = f32(H1), W2_s = f32(H1), b2 = f32(H2), W3_s = f32(H2), b3 = f32(V);
-      const Emb_q = i8(V * E), W1_q = i8(D_in * H1), W2_q = i8(H1 * H2), W3_q = i8(H2 * V);
-      const stoi = new Map(); vocab.forEach((t, i) => stoi.set(t, i));
-      const mergeRanks = new Map();
-      if (merges) merges.forEach(([a, b], i) => mergeRanks.set(a + "\0" + b, i));
-      M = { arch: arch || "bpe_res_q8", vocab, stoi, mergeRanks, V, E, C, D_in, H1, H2, use_chat: !!use_chat, Emb_q, Emb_s, W1_q, W1_s, b1, W2_q, W2_s, b2, W3_q, W3_s, b3 };
-      currentId = item.id; localStorage.setItem("larp_last_model", item.id);
-      hdrShort.textContent = item.short || item.name;
-      emptyTitle.textContent = item.name;
-      emptySub.textContent = "Локальная модель готова к работе";
-      chat.innerHTML = ""; emptyEl.style.display = "flex";
-      speedEl.textContent = "0.0 т/с";
-      inp.disabled = false; sendBtn.disabled = false;
+      try {
+        const saved = await dbGet(item.id);
+        if (!saved || !saved.cfg || !saved.buf) throw new Error("Файлы модели повреждены");
+        const { cfg, buf } = saved;
+        const { arch, vocab, merges, V, E, C, H1, H2, use_chat } = cfg;
+        if (!Array.isArray(vocab) || !V || !E || !C || !H1 || !H2) {
+          throw new Error("Неподдерживаемый формат config.json");
+        }
+        const D_in = C * E;
+        let off = 0;
+        const f32 = (n) => { const v = new Float32Array(buf, off, n); off += n * 4; return v; };
+        const i8  = (n) => { const v = new Int8Array(buf, off, n); off += n; return v; };
+        const Emb_s = f32(V), W1_s = f32(D_in), b1 = f32(H1), W2_s = f32(H1), b2 = f32(H2), W3_s = f32(H2), b3 = f32(V);
+        const Emb_q = i8(V * E), W1_q = i8(D_in * H1), W2_q = i8(H1 * H2), W3_q = i8(H2 * V);
+        const stoi = new Map(); vocab.forEach((t, i) => stoi.set(t, i));
+        const mergeRanks = new Map();
+        if (merges) merges.forEach(([a, b], i) => mergeRanks.set(a + "\0" + b, i));
+
+        M = { arch: arch || "bpe_res_q8", vocab, stoi, mergeRanks, V, E, C, D_in, H1, H2, use_chat: !!use_chat, Emb_q, Emb_s, W1_q, W1_s, b1, W2_q, W2_s, b2, W3_q, W3_s, b3 };
+        const wasDifferent = currentId && currentId !== item.id;
+        currentId = item.id; localStorage.setItem("larp_last_model", item.id);
+        hdrShort.textContent = item.short || item.name;
+        emptyTitle.textContent = item.name;
+        emptySub.textContent = "Локальная модель готова к работе";
+        speedEl.textContent = "0.0 т/с";
+        inp.disabled = false; sendBtn.disabled = false;
+
+        if (wasDifferent && chat.children.length > 0) {
+          addMsg("sys-msg", "Переключено на: " + item.name);
+        }
+        renderCatalog();
+        return true;
+      } catch (e) {
+        showNote("Не удалось запустить «" + item.name + "»: " + e.message);
+        return false;
+      }
     }
 
     function encodeBPE(s) {
@@ -350,15 +389,13 @@
     async function init() {
       await refreshCatalog();
       installed = await dbKeys();
-      const last = localStorage.getItem("larp_last_model");
-      const pick = catalog.find(m => m.id === last && installed.has(m.id)) || catalog.find(m => installed.has(m.id));
-      if (pick) activateModel(pick);
-      else {
-        hdrShort.textContent = "модели";
-        emptyTitle.textContent = "Larp";
-        emptySub.textContent = catalog.length ? "Нажми ⌄ сверху, чтобы скачать модель" : "Моделей пока нет";
-      }
+      const lastId = localStorage.getItem("larp_last_model");
+      const lastItem = catalog.find(x => x.id === lastId && x.runnable && installed.has(x.id))
+                    || catalog.find(x => x.runnable && installed.has(x.id));
+      if (lastItem) await activateModel(lastItem);
+      renderCatalog();
     }
+
     init();
   </script>
 </body>
