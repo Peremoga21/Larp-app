@@ -1,15 +1,14 @@
-[
-  {
-    "id": "m_1798194285",
-    "name": "Larp_bronze_max",
-    "short": "bronze_max",
-    "params": "120M",
-    "size": "По ссылке",
-    "desc": "",
-    "file": "https://huggingface.co/Itsw1n/larp-bronze-max/resolve/main/Larp_bronze_max.bin",
-    "runnable": true,
-    "config": "https://huggingface.co/Itsw1n/larp-bronze-max/resolve/main/config.json"
-  },
+{
+  "id": "m_1798194285",
+  "name": "Larp_bronze_max",
+  "short": "bronze_max",
+  "params": "119M",
+  "size": "По ссылке",
+  "desc": "Transformer 15 слоёв (119M). Только скачивание для запуска в Termux/Python",
+  "file": "https://huggingface.co/Itsw1n/larp-bronze-max-bucket/resolve/main/Larp_bronze_max.bin?download=true",
+  "runnable": false,
+  "config": ""
+}
   {
     "id": "larp_v5_15m",
     "name": "Larp v5 15M",
