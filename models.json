@@ -7,7 +7,7 @@
     "size": "По ссылке",
     "desc": "",
     "file": "https://huggingface.co/Itsw1n/larp-bronze-max/resolve/main/Larp_bronze_max.bin",
-    "runnable": false,
+    "runnable": true,
     "config": "https://huggingface.co/buckets/Itsw1n/larp-bronze-max-bucket/resolve/config.json?download=true"
   },
   {
