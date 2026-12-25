@@ -1,5 +1,5 @@
 {
-  "id": "m_1798194285",
+  "id": "larp_bronze.max",
   "name": "Larp Bronze Max",
   "short": "bronze_max",
   "params": "119M",
@@ -7,7 +7,7 @@
   "desc": "Transformer 15 слоёв (119M). Только скачивание для запуска в Termux/Python",
   "file": "https://huggingface.co/Itsw1n/larp-bronze-max-bucket/resolve/main/Larp_bronze_max.bin?download=true",
   "runnable": false,
-  "config": ""
+  "config": "larp_bronze.msx.json"
 }
   {
     "id": "larp_v5_15m",
