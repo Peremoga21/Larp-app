@@ -6,8 +6,8 @@
     "params": "15.04M",
     "size": "14.4 МБ",
     "desc": "Русские диалоги и грамматика (BPE, INT8)",
-    "file": "models/larp_v5_15m.bin",
-    "config": "models/larp_v5_15m.json",
+    "file": "larp_v5_15m.bin",
+    "config": "larp_v5_15m.json",
     "runnable": true
   },
   {
@@ -17,8 +17,8 @@
     "params": "6.10M",
     "size": "5.8 МБ",
     "desc": "Компактная быстрая модель (6M, INT8)",
-    "file": "models/larp_flash_v1.bin",
-    "config": "models/larp_flash_v1.json",
+    "file": "larp_flash_v1.bin",
+    "config": "larp_flash_v1.json",
     "runnable": true
   }
 ]
