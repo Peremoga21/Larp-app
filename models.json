@@ -1,0 +1,24 @@
+[
+  {
+    "id": "larp_v5_15m",
+    "name": "Larp v5 15M",
+    "short": "v5 15M",
+    "params": "15.04M",
+    "size": "14.4 МБ",
+    "desc": "Русские диалоги и грамматика (BPE, INT8)",
+    "file": "models/larp_v5_15m.bin",
+    "config": "models/larp_v5_15m.json",
+    "runnable": true
+  },
+  {
+    "id": "larp_flash_v1",
+    "name": "Larp Flash v1",
+    "short": "Flash v1 6M",
+    "params": "6.10M",
+    "size": "5.8 МБ",
+    "desc": "Компактная быстрая модель (6M, INT8)",
+    "file": "models/larp_flash_v1.bin",
+    "config": "models/larp_flash_v1.json",
+    "runnable": true
+  }
+]
