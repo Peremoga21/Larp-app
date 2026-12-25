@@ -8,7 +8,7 @@
     "desc": "",
     "file": "https://huggingface.co/Itsw1n/larp-bronze-max/resolve/main/Larp_bronze_max.bin",
     "runnable": true,
-    "config": "https://huggingface.co/buckets/Itsw1n/larp-bronze-max-bucket/resolve/config.json?download=true"
+    "config": "https://huggingface.co/Itsw1n/larp-bronze-max/resolve/main/config.json"
   },
   {
     "id": "larp_v5_15m",
